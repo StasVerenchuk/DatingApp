@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0.39
+    container_name: dating_app_db
+    environment:
+      MYSQL_ROOT_PASSWORD: supersecretrootpass
+      MYSQL_DATABASE: DatingAppDb
+      MYSQL_USER: TestUser
+      MYSQL_PASSWORD: 123
+    ports:
+      - "3307:3306"
+    volumes:
+      - dating-app-db-data:/var/lib/mysql
+    restart: always
+
+volumes:
+  dating-app-db-data:
